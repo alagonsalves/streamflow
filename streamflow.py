@@ -118,3 +118,25 @@ dates, flows = load_streamflow(
 plot_streamflow(dates, flows, sites)
 
 summarize(dates, flows, sites)
+
+# AI assisted with creating the threshold report using
+# user input, NumPy comparisons, and converting readings to hours.
+
+# Asks the user for a flow threshold
+threshold = float(input("\nEnter a flow threshold (cfs): "))
+
+# Prints the threshold report heading
+print(f"\nHours above {threshold:.1f} cfs")
+print(f"{'Gauge':<12}{'Hours':>10}")
+
+# Calculates hours above the threshold for each gauge
+for i in range(len(sites)):
+
+    # Counts readings that exceed the threshold
+    count = np.sum(flows[:, i] > threshold)
+
+    # Each reading represents 15 minutes, or 0.25 hours
+    hours = count * 0.25
+
+    # Displays the results for each gauge
+    print(f"{sites[i]:<12}{hours:>10.2f}")
