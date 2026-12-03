@@ -48,6 +48,9 @@ def plot_streamflow(dates, flows, sites):
     plt.xticks(rotation=45)
     plt.tight_layout()
 
+        # Saves the graph as a PNG image before displaying it
+    plt.savefig("provo_streamflow.png", dpi=150, bbox_inches="tight")
+
     # Displays the graph
     plt.show()
 
